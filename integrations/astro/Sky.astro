@@ -1,0 +1,12 @@
+---
+/** Astro sarmalayıcı. Kullanım: <Sky preset="mediterranean" timeZone="Europe/Istanbul" /> (position:relative bir üst öğe içinde) */
+import "atmosky/style.css";
+const { class: className, ...options } = Astro.props;
+---
+
+<div class:list={["atmosky-mount", className]} data-sky={JSON.stringify(options)} style="position:absolute;inset:0;pointer-events:none;" aria-hidden="true"></div>
+
+<script>
+	import { mountAll } from "atmosky";
+	mountAll(".atmosky-mount");
+</script>

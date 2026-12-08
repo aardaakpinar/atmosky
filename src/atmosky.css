@@ -1,0 +1,183 @@
+/*
+ * atmosky — styles
+ * Tüm renk/boyutlar CSS değişkenleriyle özelleştirilebilir.
+ * All colors/sizes are customizable via CSS variables.
+ */
+.atmosky {
+	--sfx-rain-color: rgba(35, 181, 181, 0.5);
+	--sfx-snow-color: rgba(255, 255, 255, 0.7);
+	--sfx-star-color: #ffffff;
+	--sfx-meteor-color: #ffffff;
+	--sfx-sky-z: 0;
+	--sfx-weather-z: 1;
+}
+
+.sfx-layer {
+	position: absolute;
+	inset: 0;
+	pointer-events: none;
+	overflow: hidden;
+	container-type: size; /* cqh: animasyonlar viewport değil kutu yüksekliğini kullanır */
+}
+.sfx-sky {
+	z-index: var(--sfx-sky-z);
+}
+.sfx-weather {
+	z-index: var(--sfx-weather-z);
+}
+
+/* Stars */
+.sfx-star {
+	position: absolute;
+	width: 2px;
+	height: 2px;
+	background: var(--sfx-star-color);
+	border-radius: 50%;
+	opacity: 0.8;
+	animation:
+		sfx-twinkle 2s infinite alternate,
+		sfx-star-move linear infinite;
+}
+@keyframes sfx-twinkle {
+	0% {
+		opacity: 0.3;
+	}
+	100% {
+		opacity: 1;
+	}
+}
+@keyframes sfx-star-move {
+	0% {
+		transform: translate(0, 0);
+	}
+	100% {
+		transform: translate(
+			calc(20px * var(--dirX, 1)),
+			calc(10px * var(--dirY, 1))
+		);
+	}
+}
+
+/* Rain */
+.sfx-rain {
+	position: absolute;
+	top: -50px;
+	width: 2px;
+	height: 15px;
+	background: var(--sfx-rain-color);
+	animation: sfx-fall linear infinite;
+}
+@keyframes sfx-fall {
+	0% {
+		transform: translateY(-20px);
+		opacity: 0.5;
+	}
+	100% {
+		transform: translateY(100cqh);
+		opacity: 0;
+	}
+}
+
+/* Snow */
+.sfx-snow {
+	position: absolute;
+	top: -20px;
+	width: 6px;
+	height: 6px;
+	background: var(--sfx-snow-color);
+	border-radius: 50%;
+	animation: sfx-snow-fall 10s linear infinite;
+	will-change: transform, opacity;
+}
+@keyframes sfx-snow-fall {
+	0% {
+		transform: translateY(-20px) translateX(0);
+		opacity: 0;
+	}
+	50% {
+		transform: translateY(50cqh) translateX(8px);
+		opacity: 1;
+	}
+	100% {
+		transform: translateY(100cqh) translateX(2px);
+		opacity: 0;
+	}
+}
+
+/* Fireworks */
+.sfx-firework {
+	position: absolute;
+	width: 6px;
+	height: 6px;
+	border-radius: 50%;
+	background: var(--color, red);
+	animation: sfx-rise 0.8s ease-out forwards;
+}
+.sfx-explosion {
+	position: absolute;
+	width: 4px;
+	height: 4px;
+	border-radius: 50%;
+	background: var(--color, red);
+	opacity: 0;
+	animation: sfx-explode 0.6s ease-out forwards;
+}
+@keyframes sfx-rise {
+	0% {
+		transform: translateY(0);
+		opacity: 1;
+	}
+	80% {
+		transform: translateY(-50cqh);
+		opacity: 1;
+	}
+	100% {
+		transform: translateY(-50cqh);
+		opacity: 0;
+	}
+}
+@keyframes sfx-explode {
+	0% {
+		transform: translate(0, 0) scale(1);
+		opacity: 1;
+	}
+	100% {
+		transform: translate(var(--x, 0px), var(--y, 0px)) scale(0.5);
+		opacity: 0;
+	}
+}
+
+/* Meteors */
+.sfx-meteor {
+	position: absolute;
+	width: 2px;
+	height: 100px;
+	background: linear-gradient(45deg, var(--sfx-meteor-color), transparent);
+	opacity: 0.8;
+}
+@keyframes sfx-meteor-1 {
+	0% {
+		transform: translate(0, 0) rotate(315deg);
+		opacity: 1;
+	}
+	100% {
+		transform: translate(200px, 200px) rotate(315deg);
+		opacity: 0;
+	}
+}
+@keyframes sfx-meteor-2 {
+	0% {
+		transform: translate(0, 0) rotate(45deg);
+		opacity: 1;
+	}
+	100% {
+		transform: translate(-200px, 200px) rotate(45deg);
+		opacity: 0;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.sfx-layer {
+		display: none;
+	}
+}

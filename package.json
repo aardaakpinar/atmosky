@@ -1,0 +1,53 @@
+{
+  "name": "atmosky",
+  "version": "1.0.0",
+  "description": "Dependency-free seasonal & night-sky effects (rain, snow, stars, meteors, fireworks) with local/regional scheduling.",
+  "type": "module",
+  "main": "./dist/atmosky.cjs",
+  "module": "./dist/atmosky.esm.js",
+  "types": "./dist/atmosky.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/atmosky.d.ts",
+      "import": "./dist/atmosky.esm.js",
+      "require": "./dist/atmosky.cjs"
+    },
+    "./style.css": "./dist/atmosky.css",
+    "./iife": "./dist/atmosky.iife.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "integrations",
+    "README.md",
+    "README.en.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "sideEffects": [
+    "*.css",
+    "./dist/atmosky.iife.js"
+  ],
+  "license": "MIT",
+  "unpkg": "./dist/atmosky.iife.js",
+  "jsdelivr": "./dist/atmosky.iife.js",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node --test",
+    "prepack": "npm run build"
+  },
+  "keywords": [
+    "rain",
+    "snow",
+    "stars",
+    "sky",
+    "weather",
+    "animation",
+    "css",
+    "vanilla-js",
+    "framework-agnostic"
+  ],
+  "engines": {
+    "node": ">=18"
+  }
+}
