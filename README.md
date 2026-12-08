@@ -16,7 +16,7 @@ npm install ./atmosky-1.0.0.tgz
 You can also install directly from a GitHub Release:
 
 ```bash
-npm install https://github.com/USERNAME/atmosky/releases/download/v1.0.0/atmosky-1.0.0.tgz
+npm install https://github.com/aardaakpinar/atmosky/releases/download/v1.0.0/atmosky-1.0.0.tgz
 ```
 
 For projects without a bundler, use `dist/atmosky.iife.js` directly.
