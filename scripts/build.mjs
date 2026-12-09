@@ -17,9 +17,9 @@ const order = ["schedule", "sun", "presets", "effects", "index"];
 const body = order
 	.map((n) =>
 		read(`src/${n}.js`)
-			.replace(/^import .*$/gm, "") // iç import'lar
-			.replace(/^export \{[^}]*\} from .*$/gm, "") // yeniden export'lar
-			.replace(/^export (const|function|let) /gm, "$1 "),
+			.replace(/^import\s+[\s\S]*?from\s*['"][^'"]+['"];?\s*$/gm, "") // strip internal imports (single/multi-line)
+			.replace(/^export\s*\{[\s\S]*?\}\s*from\s*['"][^'"]+['"];?\s*$/gm, "") // yeniden export'lar
+			.replace(/^export\s+(const|function|let|class)\s+/gm, "$1 "),
 	)
 	.join("\n");
 

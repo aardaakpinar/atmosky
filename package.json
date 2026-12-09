@@ -1,6 +1,6 @@
 {
   "name": "atmosky",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Dependency-free seasonal & night-sky effects (rain, snow, stars, meteors, fireworks) with local/regional scheduling.",
   "type": "module",
   "main": "./dist/atmosky.cjs",
