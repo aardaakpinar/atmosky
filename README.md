@@ -26,11 +26,7 @@ For projects without a bundler, use `dist/atmosky.iife.js` directly.
 **HTML (no build tools required):**
 
 ```html
-<div
-	data-sky='{"preset":"mediterranean","timeZone":"Europe/Istanbul"}'
-	style="position:relative;height:60vh"
-></div>
-
+<div data-sky='{"preset":"mediterranean","timeZone":"Europe/Istanbul"}' style="position:relative;height:60vh"></div>
 <script src="atmosky.iife.js"></script>
 ```
 
